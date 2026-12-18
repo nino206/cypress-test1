@@ -30,12 +30,22 @@ describe('template spec', () => {
       cy.get('[data-qa="create-account"]').click()//Click 'Create Account button'
       cy.contains('Account Created!').should('be.visible') // Verify that 'ACCOUNT CREATED!' is visible
       cy.get('[data-qa="continue-button"]').click()//Click 'Continue' button
-      cy.contains(' Logged in as nino').should('be.visible')//Verify that 'Logged in as username' is visible
-      cy.contains('Delete Account').click//Click 'Delete Account' button
+      cy.contains(' Logged in as Nino').should('be.visible')//Verify that 'Logged in as username' is visible
+      cy.contains('Delete Account').click()//Click 'Delete Account' button
       cy.contains('Account Deleted!').should('be.visible')//Verify that 'ACCOUNT DELETED!' is visible 
       cy.get('[data-qa="continue-button"]').click()//click 'Continue' button
 
 
+       cy.get('[data-qa="login-email"]').type('wrong@gmail.com')//Enter incorrect email address and password
+       cy.get('[data-qa="login-password"]').type('wrongpassword')//password
+       cy.contains('Signup / Login').click() //Click on 'Signup / Login' button
+       cy.get('[data-qa="login-button"]').click()//Click 'login' button
+       cy.contains('Login to your account').should('be.visible')//verify 'Login to your account' is visible
+       cy.contains('Your email or password is incorrect!').should('be.visible')//verify error 'Your email or password is incorrect!' is visiblePassword Management Software
+
+// Launch browser- ვერ მივხვდი
+// Navigate to url 'http://automationexercise.com'- ვერ მივხვდი
+// Verify that home page is visible successfully - ვერ მივხვდი
 
 
 
