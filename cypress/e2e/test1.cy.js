@@ -1,6 +1,6 @@
 describe('template spec', () => {
   it('passes', () => {
-    cy.visit('https://www.automationexercise.com/test_cases')
+    cy.visit('https://www.automationexercise.com')
       cy.contains(' Signup / Login').click()
       cy.contains('New User Signup!'). should('be.visible')
        cy.get('[data-qa="signup-name"]').type('Nino Test')
@@ -11,19 +11,34 @@ describe('template spec', () => {
       cy.get('[data-qa="days"]').select("1")
       cy.get('[data-qa="months"]').select("11")
       cy.get('[data-qa="years"]').select("1989")
+      cy.get('[data-qa="password"]').type('nino1234') //password
+      cy.get('[data-qa="days"]').select("2") //Date of birth
+      cy.get('[data-qa="months"]').select("June") // Date of birth
+      cy.get('[data-qa="years"]').select("1988") //Date of birth
+      cy.contains('Sign up for our newsletter!').click() // Select checkbox 'Sign up for our newsletter!'
+      cy.contains('Receive special offers from our partners!').click()  //Select checkbox 'Receive special offers from our partners!'
+      cy.get('[data-qa="first_name"]').type('Nino')// First name
+      cy.get('[data-qa="last_name"]').type('Mumladze')//Last name
+      cy.get('[data-qa="company"]').type('Twins')//Company
+      cy.get('[data-qa="address"]').type('Tbilisi varketili')//Address
+      cy.get('[data-qa="country"]').select('United States')//Country
+      cy.get('[data-qa="address2"]').type('66 Perry Street')//Address2
+      cy.get('[data-qa="state"]').type('New York')// State
+      cy.get('[data-qa="city"]').type('New York')//City
+      cy.get('[data-qa="zipcode"]').type('10014')//Zipcode
+      cy.get('[data-qa="mobile_number"]').type('591620011')//Mobile Number
+      cy.get('[data-qa="create-account"]').click()//Click 'Create Account button'
+      cy.contains('Account Created!').should('be.visible') // Verify that 'ACCOUNT CREATED!' is visible
+      cy.get('[data-qa="continue-button"]').click()//Click 'Continue' button
+      cy.contains(' Logged in as nino').should('be.visible')//Verify that 'Logged in as username' is visible
+      cy.contains('Delete Account').click//Click 'Delete Account' button
+      cy.contains('Account Deleted!').should('be.visible')//Verify that 'ACCOUNT DELETED!' is visible 
+      cy.get('[data-qa="continue-button"]').click()//click 'Continue' button
 
-//8. Verify that 'ENTER ACCOUNT INFORMATION' is visible
-//9. Fill details: Title, Name, Email, Password, Date of birth
-//10. Select checkbox 'Sign up for our newsletter!'
-//11. Select checkbox 'Receive special offers from our partners!'
-//12. Fill details: First name, Last name, Company, Address, Address2, Country, State, City, Zipcode, Mobile Number
-//13. Click 'Create Account button'
-//14. Verify that 'ACCOUNT CREATED!' is visible
-//15. Click 'Continue' button
-//16. Verify that 'Logged in as username' is visible
-//17. Click 'Delete Account' button
-//18. Verify that 'ACCOUNT DELETED!' is visible and click 'Continue' button
 
-    
+
+
+
   })
-})
+
+}) 
