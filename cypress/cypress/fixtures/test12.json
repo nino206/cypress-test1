@@ -1,0 +1,22 @@
+{
+    "name":"nika",
+    "email":"nino@yahoo.com",
+    "incorrectEmail":"nick@yahoo.com",
+    "password" :"7777",
+    "incorrectPassword":"9090",
+    "day":"28",
+    "month":"March",
+    "year":"2018",
+    "FirstName":"nika",
+    "LastName":"chachanidze",
+    "Address":"66 perry street",
+    "Country":"United States",
+    "state":"new york",
+    "City":"new york",
+    "Zipcode":"10014",
+    "MobileNumber":"511777777",
+    "Address2":"ny",
+    "Company":"twins"
+    
+
+}
